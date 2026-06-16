@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════
+   profile.css  —  Nuti-Agma Profile page
+   All classes prefixed `pf-` to avoid collisions.
+   Uses CSS variables from globals.css
+════════════════════════════════════════════════════ */
+
+/* ── PAGE ──────────────────────────────────────────── */
+.pf-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 48px 20px 80px;
+}
+
+.pf-shell {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── HEADER (avatar + name) ────────────────────────── */
+.pf-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, var(--brand) 0%, #5C0E0E 100%);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+}
+
+.pf-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2.5px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+}
+
+.pf-header-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.pf-header-email {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ── CARD ──────────────────────────────────────────── */
+.pf-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-soft);
+}
+
+.pf-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.pf-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pf-card-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ── EDIT BUTTON ───────────────────────────────────── */
+.pf-btn-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--brand-light);
+  color: var(--brand);
+  border: 0.5px solid rgba(139, 26, 26, 0.2);
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.pf-btn-edit:hover {
+  background: rgba(139, 26, 26, 0.12);
+}
+
+/* ── VIEW MODE: info grid ──────────────────────────── */
+.pf-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pf-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-info-item--full {
+  grid-column: 1 / -1;
+}
+
+.pf-info-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-hint);
+}
+
+.pf-info-value {
+  font-size: 15px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ── FORM ──────────────────────────────────────────── */
+.pf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pf-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pf-input-wrap {
+  position: relative;
+}
+
+.pf-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  box-sizing: border-box;
+}
+
+.pf-input:focus {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+.pf-input--icon-r {
+  padding-right: 44px;
+}
+
+.pf-input--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pf-hint {
+  font-size: 11px;
+  color: var(--text-hint);
+  margin-top: 2px;
+}
+
+.pf-eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  color: var(--text-hint);
+}
+
+/* ── MESSAGES ──────────────────────────────────────── */
+.pf-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.pf-msg--success {
+  color: var(--accent-green);
+  background: var(--accent-green-light);
+}
+
+.pf-msg--error {
+  color: var(--brand);
+  background: var(--brand-light);
+}
+
+/* ── BUTTON ROW ────────────────────────────────────── */
+.pf-btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.pf-btn {
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, opacity 0.15s;
+  border: none;
+}
+
+.pf-btn--primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(139, 26, 26, 0.25);
+}
+
+.pf-btn--primary:hover {
+  background: var(--brand-mid);
+}
+
+.pf-btn--primary:active {
+  transform: scale(0.98);
+}
+
+.pf-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pf-btn--ghost {
+  background: var(--surface2);
+  color: var(--text-secondary);
+  border: 0.5px solid var(--border-strong);
+}
+
+.pf-btn--ghost:hover {
+  background: var(--border);
+}
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+@media (max-width: 600px) {
+  .pf-page {
+    padding: 28px 14px 60px;
+  }
+
+  .pf-card {
+    padding: 22px 18px;
+  }
+
+  .pf-header {
+    padding: 22px 20px;
+    gap: 14px;
+  }
+
+  .pf-avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .pf-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-info-item--full {
+    grid-column: auto;
+  }
+
+  .pf-btn-row {
+    flex-direction: column-reverse;
+  }
+
+  .pf-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
